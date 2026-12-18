@@ -68,7 +68,7 @@ function ContactPage() {
         <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/50 to-ink/35" />
         <div className="relative mx-auto flex min-h-[calc(46svh-5rem)] max-w-[1500px] flex-col justify-end px-5 pb-12 lg:px-10 lg:pb-16">
           <p className="mb-5 flex items-center gap-3 text-sm font-bold uppercase text-brand-gold"><span className="h-px w-10 bg-brand-gold" />Get in touch</p>
-          <h1 className="font-display max-w-4xl text-5xl uppercase leading-[0.95] sm:text-6xl lg:text-7xl">We'd love to<br /><span className="text-brand-gold">hear from you.</span></h1>
+          <h1 className="font-display max-w-4xl text-[2.75rem] uppercase leading-[0.95] sm:text-6xl lg:text-7xl">We'd love to<br /><span className="text-brand-gold">hear from you.</span></h1>
         </div>
       </section>
 
@@ -78,9 +78,9 @@ function ContactPage() {
             <p className="text-sm font-bold uppercase text-brand-red">Contact info</p>
             <h2 className="font-display mt-5 text-4xl uppercase leading-tight sm:text-5xl">Reach the office.</h2>
             <ul className="mt-8 space-y-6">
-              <li className="flex items-start gap-4"><MapPin className="mt-1 size-5 shrink-0 text-brand-red" aria-hidden="true" /><span className="leading-relaxed"><span className="font-semibold">Physical:</span> 2575 Snapfinger Rd.<br />Decatur, GA 30034<br /><span className="font-semibold">Mailing:</span> 3130 Frost Lane<br />Lithonia, GA 30038</span></li>
+              <li className="flex items-start gap-4"><MapPin className="mt-1 size-5 shrink-0 text-brand-red" aria-hidden="true" /><span className="min-w-0 leading-relaxed [overflow-wrap:anywhere]"><span className="font-semibold">Physical:</span> 2575 Snapfinger Rd.<br />Decatur, GA 30034<br /><span className="font-semibold">Mailing:</span> 3130 Frost Lane<br />Lithonia, GA 30038</span></li>
               <li className="flex items-start gap-4"><Phone className="mt-1 size-5 shrink-0 text-brand-red" aria-hidden="true" /><a href="tel:+14049928021" className="leading-relaxed hover:text-brand-red">Text or call: (404) 992-8021</a></li>
-              <li className="flex items-start gap-4"><Mail className="mt-1 size-5 shrink-0 text-brand-red" aria-hidden="true" /><a href="mailto:admin@kilomboinstitute.com" className="leading-relaxed hover:text-brand-red">admin@kilomboinstitute.com</a></li>
+              <li className="flex items-start gap-4"><Mail className="mt-1 size-5 shrink-0 text-brand-red" aria-hidden="true" /><a href="mailto:admin@kilomboinstitute.com" className="min-w-0 leading-relaxed [overflow-wrap:anywhere] hover:text-brand-red">admin@kilomboinstitute.com</a></li>
             </ul>
             <div className="mt-8 flex gap-4">
               <a href="https://www.facebook.com/kilomboinstitute/" target="_blank" rel="noreferrer" aria-label="Kilombo on Facebook" className="flex size-11 items-center justify-center border border-ink/15 transition-colors hover:border-brand-red hover:text-brand-red"><Facebook className="size-5" /></a>

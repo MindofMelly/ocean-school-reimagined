@@ -103,7 +103,7 @@ function CurriculumPage() {
         <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-ink/25" />
         <div className="relative mx-auto flex min-h-[calc(64svh-5rem)] max-w-[1500px] flex-col justify-end px-5 pb-12 lg:px-10 lg:pb-16">
           <p className="mb-5 flex items-center gap-3 text-sm font-bold uppercase text-brand-gold"><span className="h-px w-10 bg-brand-gold" />Curriculum</p>
-          <h1 className="font-display max-w-4xl text-5xl uppercase leading-[0.95] sm:text-6xl lg:text-7xl">Standards are<br /><span className="text-brand-gold">the floor,</span><br />not the ceiling.</h1>
+          <h1 className="font-display max-w-4xl text-[2.75rem] uppercase leading-[0.95] sm:text-6xl lg:text-7xl">Standards are<br /><span className="text-brand-gold">the floor,</span><br />not the ceiling.</h1>
         </div>
       </section>
 

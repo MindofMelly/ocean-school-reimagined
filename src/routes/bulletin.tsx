@@ -96,7 +96,7 @@ function BulletinPage() {
         <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/70 to-ink/50" />
         <div className="relative mx-auto flex min-h-[calc(52svh-5rem)] max-w-[1500px] flex-col justify-end px-5 pb-12 lg:px-10 lg:pb-16">
           <p className="mb-5 flex items-center gap-3 text-sm font-bold uppercase text-brand-gold"><span className="h-px w-10 bg-brand-gold" />Bulletin board</p>
-          <h1 className="font-display max-w-4xl text-5xl uppercase leading-[0.95] sm:text-6xl lg:text-7xl">What's happening<br /><span className="text-brand-gold">at Kilombo.</span></h1>
+          <h1 className="font-display max-w-4xl text-[2.75rem] uppercase leading-[0.95] sm:text-6xl lg:text-7xl">What's happening<br /><span className="text-brand-gold">at Kilombo.</span></h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-paper/85">Upcoming events, videos, and flyers from around the school.</p>
         </div>
       </section>

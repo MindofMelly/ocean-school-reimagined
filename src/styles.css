@@ -163,7 +163,8 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
-  h1, h2, h3, blockquote { text-wrap: balance; }
+  /* A word too wide for a narrow phone wraps instead of being cut off at the edge. */
+  h1, h2, h3, blockquote { text-wrap: balance; overflow-wrap: anywhere; }
   p, li { text-wrap: pretty; }
 
   ::selection { background: var(--brand-gold); color: var(--ink); }
