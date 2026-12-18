@@ -11,13 +11,16 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
-import { Route as CommunityRouteImport } from './routes/community'
-import { Route as DonateRouteImport } from './routes/donate'
-import { Route as CurriculumRouteImport } from './routes/curriculum'
-import { Route as StaffRouteImport } from './routes/staff'
-import { Route as EnrollRouteImport } from './routes/enroll'
-import { Route as ContactRouteImport } from './routes/contact'
 import { Route as BulletinRouteImport } from './routes/bulletin'
+import { Route as CommunityRouteImport } from './routes/community'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as CurriculumRouteImport } from './routes/curriculum'
+import { Route as DonateRouteImport } from './routes/donate'
+import { Route as EnrollRouteImport } from './routes/enroll'
+import { Route as ReneeGaitherFoundationRouteImport } from './routes/renee-gaither-foundation'
+import { Route as SponsorsRouteImport } from './routes/sponsors'
+import { Route as StaffRouteImport } from './routes/staff'
+import { Route as VisionRouteImport } from './routes/vision'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -29,29 +32,14 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BulletinRoute = BulletinRouteImport.update({
+  id: '/bulletin',
+  path: '/bulletin',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CommunityRoute = CommunityRouteImport.update({
   id: '/community',
   path: '/community',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DonateRoute = DonateRouteImport.update({
-  id: '/donate',
-  path: '/donate',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CurriculumRoute = CurriculumRouteImport.update({
-  id: '/curriculum',
-  path: '/curriculum',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const StaffRoute = StaffRouteImport.update({
-  id: '/staff',
-  path: '/staff',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const EnrollRoute = EnrollRouteImport.update({
-  id: '/enroll',
-  path: '/enroll',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -59,64 +47,143 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
-const BulletinRoute = BulletinRouteImport.update({
-  id: '/bulletin',
-  path: '/bulletin',
+const CurriculumRoute = CurriculumRouteImport.update({
+  id: '/curriculum',
+  path: '/curriculum',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DonateRoute = DonateRouteImport.update({
+  id: '/donate',
+  path: '/donate',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnrollRoute = EnrollRouteImport.update({
+  id: '/enroll',
+  path: '/enroll',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReneeGaitherFoundationRoute = ReneeGaitherFoundationRouteImport.update({
+  id: '/renee-gaither-foundation',
+  path: '/renee-gaither-foundation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SponsorsRoute = SponsorsRouteImport.update({
+  id: '/sponsors',
+  path: '/sponsors',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StaffRoute = StaffRouteImport.update({
+  id: '/staff',
+  path: '/staff',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VisionRoute = VisionRouteImport.update({
+  id: '/vision',
+  path: '/vision',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/community': typeof CommunityRoute
-  '/donate': typeof DonateRoute
-  '/curriculum': typeof CurriculumRoute
-  '/staff': typeof StaffRoute
-  '/enroll': typeof EnrollRoute
-  '/contact': typeof ContactRoute
   '/bulletin': typeof BulletinRoute
+  '/community': typeof CommunityRoute
+  '/contact': typeof ContactRoute
+  '/curriculum': typeof CurriculumRoute
+  '/donate': typeof DonateRoute
+  '/enroll': typeof EnrollRoute
+  '/renee-gaither-foundation': typeof ReneeGaitherFoundationRoute
+  '/sponsors': typeof SponsorsRoute
+  '/staff': typeof StaffRoute
+  '/vision': typeof VisionRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/community': typeof CommunityRoute
-  '/donate': typeof DonateRoute
-  '/curriculum': typeof CurriculumRoute
-  '/staff': typeof StaffRoute
-  '/enroll': typeof EnrollRoute
-  '/contact': typeof ContactRoute
   '/bulletin': typeof BulletinRoute
+  '/community': typeof CommunityRoute
+  '/contact': typeof ContactRoute
+  '/curriculum': typeof CurriculumRoute
+  '/donate': typeof DonateRoute
+  '/enroll': typeof EnrollRoute
+  '/renee-gaither-foundation': typeof ReneeGaitherFoundationRoute
+  '/sponsors': typeof SponsorsRoute
+  '/staff': typeof StaffRoute
+  '/vision': typeof VisionRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/community': typeof CommunityRoute
-  '/donate': typeof DonateRoute
-  '/curriculum': typeof CurriculumRoute
-  '/staff': typeof StaffRoute
-  '/enroll': typeof EnrollRoute
-  '/contact': typeof ContactRoute
   '/bulletin': typeof BulletinRoute
+  '/community': typeof CommunityRoute
+  '/contact': typeof ContactRoute
+  '/curriculum': typeof CurriculumRoute
+  '/donate': typeof DonateRoute
+  '/enroll': typeof EnrollRoute
+  '/renee-gaither-foundation': typeof ReneeGaitherFoundationRoute
+  '/sponsors': typeof SponsorsRoute
+  '/staff': typeof StaffRoute
+  '/vision': typeof VisionRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/community' | '/donate' | '/curriculum' | '/staff' | '/enroll' | '/contact' | '/bulletin'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/bulletin'
+    | '/community'
+    | '/contact'
+    | '/curriculum'
+    | '/donate'
+    | '/enroll'
+    | '/renee-gaither-foundation'
+    | '/sponsors'
+    | '/staff'
+    | '/vision'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/community' | '/donate' | '/curriculum' | '/staff' | '/enroll' | '/contact' | '/bulletin'
-  id: '__root__' | '/' | '/about' | '/community' | '/donate' | '/curriculum' | '/staff' | '/enroll' | '/contact' | '/bulletin'
+  to:
+    | '/'
+    | '/about'
+    | '/bulletin'
+    | '/community'
+    | '/contact'
+    | '/curriculum'
+    | '/donate'
+    | '/enroll'
+    | '/renee-gaither-foundation'
+    | '/sponsors'
+    | '/staff'
+    | '/vision'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/bulletin'
+    | '/community'
+    | '/contact'
+    | '/curriculum'
+    | '/donate'
+    | '/enroll'
+    | '/renee-gaither-foundation'
+    | '/sponsors'
+    | '/staff'
+    | '/vision'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
-  CommunityRoute: typeof CommunityRoute
-  DonateRoute: typeof DonateRoute
-  CurriculumRoute: typeof CurriculumRoute
-  StaffRoute: typeof StaffRoute
-  EnrollRoute: typeof EnrollRoute
-  ContactRoute: typeof ContactRoute
   BulletinRoute: typeof BulletinRoute
+  CommunityRoute: typeof CommunityRoute
+  ContactRoute: typeof ContactRoute
+  CurriculumRoute: typeof CurriculumRoute
+  DonateRoute: typeof DonateRoute
+  EnrollRoute: typeof EnrollRoute
+  ReneeGaitherFoundationRoute: typeof ReneeGaitherFoundationRoute
+  SponsorsRoute: typeof SponsorsRoute
+  StaffRoute: typeof StaffRoute
+  VisionRoute: typeof VisionRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -135,39 +202,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/bulletin': {
+      id: '/bulletin'
+      path: '/bulletin'
+      fullPath: '/bulletin'
+      preLoaderRoute: typeof BulletinRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/community': {
       id: '/community'
       path: '/community'
       fullPath: '/community'
       preLoaderRoute: typeof CommunityRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/donate': {
-      id: '/donate'
-      path: '/donate'
-      fullPath: '/donate'
-      preLoaderRoute: typeof DonateRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/curriculum': {
-      id: '/curriculum'
-      path: '/curriculum'
-      fullPath: '/curriculum'
-      preLoaderRoute: typeof CurriculumRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/staff': {
-      id: '/staff'
-      path: '/staff'
-      fullPath: '/staff'
-      preLoaderRoute: typeof StaffRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/enroll': {
-      id: '/enroll'
-      path: '/enroll'
-      fullPath: '/enroll'
-      preLoaderRoute: typeof EnrollRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -177,11 +223,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/bulletin': {
-      id: '/bulletin'
-      path: '/bulletin'
-      fullPath: '/bulletin'
-      preLoaderRoute: typeof BulletinRouteImport
+    '/curriculum': {
+      id: '/curriculum'
+      path: '/curriculum'
+      fullPath: '/curriculum'
+      preLoaderRoute: typeof CurriculumRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/donate': {
+      id: '/donate'
+      path: '/donate'
+      fullPath: '/donate'
+      preLoaderRoute: typeof DonateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/enroll': {
+      id: '/enroll'
+      path: '/enroll'
+      fullPath: '/enroll'
+      preLoaderRoute: typeof EnrollRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/renee-gaither-foundation': {
+      id: '/renee-gaither-foundation'
+      path: '/renee-gaither-foundation'
+      fullPath: '/renee-gaither-foundation'
+      preLoaderRoute: typeof ReneeGaitherFoundationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sponsors': {
+      id: '/sponsors'
+      path: '/sponsors'
+      fullPath: '/sponsors'
+      preLoaderRoute: typeof SponsorsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/staff': {
+      id: '/staff'
+      path: '/staff'
+      fullPath: '/staff'
+      preLoaderRoute: typeof StaffRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vision': {
+      id: '/vision'
+      path: '/vision'
+      fullPath: '/vision'
+      preLoaderRoute: typeof VisionRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -190,13 +278,16 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
-  CommunityRoute: CommunityRoute,
-  DonateRoute: DonateRoute,
-  CurriculumRoute: CurriculumRoute,
-  StaffRoute: StaffRoute,
-  EnrollRoute: EnrollRoute,
-  ContactRoute: ContactRoute,
   BulletinRoute: BulletinRoute,
+  CommunityRoute: CommunityRoute,
+  ContactRoute: ContactRoute,
+  CurriculumRoute: CurriculumRoute,
+  DonateRoute: DonateRoute,
+  EnrollRoute: EnrollRoute,
+  ReneeGaitherFoundationRoute: ReneeGaitherFoundationRoute,
+  SponsorsRoute: SponsorsRoute,
+  StaffRoute: StaffRoute,
+  VisionRoute: VisionRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

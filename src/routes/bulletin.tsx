@@ -1,11 +1,14 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
+import { useUpcomingEvents } from "@/lib/events";
 import { ArrowRight, Heart, Menu, X } from "lucide-react";
 import logo from "@/assets/kilombo-logo.png";
 
 const enrollUrl = "https://app.tuiopay.com/registration/c82f988";
 const donateUrl = "https://www.zeffy.com/en-US/fundraising/406b65c3-fdc9-4287-aaf3-a430bcd9ed28";
-const homecomingUrl = "https://www.zeffy.com/en-US/ticketing/celebrating-21-years-2nd-annual-kilombo-homecoming";
-const homecomingFlyer = "https://res.cloudinary.com/hxn9dbuhd/image/upload/f_auto,c_limit,w_1200,q_auto/v1788888868/organizations/9/3/e/f/93efb418-a839-4108-bfee-794c4299193c/22f2149c-577f-48c3-b95c-20663cb054e4.png";
+const screeningUrl = "https://www.zeffy.com/en-US/ticketing/6e003a65-c5ee-42a9-878c-0b3bbd7d12bf";
+const saveTheDateFlyer = "/images/etl-save-the-date.jpg";
+const screeningPoster = "/images/etl-screening-poster.jpg";
+const filmCastPoster = "/images/etl-film-cast.jpg";
 const investFlyer = "https://kilomboschool.com/wp-content/uploads/2026/08/kilombo-invest.png";
 const committed1000Url = "https://kilomboschool.com/committed1000/";
 
@@ -23,11 +26,12 @@ export const Route = createFileRoute("/bulletin")({
   component: BulletinPage,
 });
 
-function ActionLink({ href, children, tone = "red" }: { href: string; children: React.ReactNode; tone?: "red" | "green" | "light" }) {
+function ActionLink({ href, children, tone = "red" }: { href: string; children: React.ReactNode; tone?: "red" | "green" | "light" | "gold" }) {
   const tones = {
     red: "bg-brand-red text-primary-foreground hover:bg-ink",
     green: "bg-brand-green text-secondary-foreground hover:bg-ink",
     light: "bg-paper text-ink hover:bg-brand-gold",
+    gold: "bg-brand-gold text-ink hover:bg-paper",
   };
   const className = `inline-flex min-h-12 items-center justify-center gap-3 px-6 text-sm font-bold uppercase transition-colors ${tones[tone]}`;
   if (href.startsWith("/")) return <Link to={href} className={className}>{children}<ArrowRight aria-hidden="true" className="size-4" /></Link>;
@@ -43,27 +47,29 @@ function SiteHeader() {
     <header className="fixed inset-x-0 top-0 z-50 border-b border-paper/20 bg-ink/90 text-paper backdrop-blur-md">
       <div className="mx-auto flex h-20 max-w-[1500px] items-center justify-between px-5 lg:px-10">
         <Link to="/" aria-label="Kilombo School home" className="bg-paper px-3 py-2"><img src={logo} alt="Kilombo Academic and Cultural Institute" className="h-10 w-auto" /></Link>
-        <nav className="hidden items-center gap-4 lg:flex" aria-label="Main navigation">
+        <nav className="hidden items-center gap-4 xl:flex" aria-label="Main navigation">
           <Link to="/about" className="text-sm font-semibold hover:text-brand-gold">Our School</Link>
+          <Link to="/vision" className="text-sm font-semibold hover:text-brand-gold">Vision</Link>
           <Link to="/curriculum" className="text-sm font-semibold hover:text-brand-gold">Curriculum</Link>
           <Link to="/staff" className="text-sm font-semibold hover:text-brand-gold">Staff</Link>
           <Link to="/enroll" className="text-sm font-semibold hover:text-brand-gold">Admissions</Link>
           <Link to="/community" className="text-sm font-semibold hover:text-brand-gold">Community</Link>
           <Link to="/bulletin" className="text-sm font-semibold text-brand-gold">Bulletin</Link>
+          <Link to="/sponsors" className="text-sm font-semibold hover:text-brand-gold">Sponsors</Link>
           <Link to="/contact" className="text-sm font-semibold hover:text-brand-gold">Contact</Link>
           <Link to="/enroll" className="bg-brand-green px-5 py-3 text-sm font-bold uppercase text-secondary-foreground hover:bg-paper hover:text-ink">Enroll</Link>
           <a href={donateUrl} target="_blank" rel="noreferrer" className="bg-brand-red px-5 py-3 text-sm font-bold uppercase text-primary-foreground hover:bg-paper hover:text-ink">Donate</a>
         </nav>
-        <details className="group relative lg:hidden">
+        <details className="group relative xl:hidden">
           <summary className="flex size-11 cursor-pointer list-none items-center justify-center border border-paper/30" aria-label="Open navigation"><Menu className="size-5 group-open:hidden" /><X className="hidden size-5 group-open:block" /></summary>
           <nav className="absolute right-0 top-14 flex w-64 flex-col border border-border bg-paper p-3 text-ink shadow-xl" aria-label="Mobile navigation">
             <Link to="/about" className="p-3 font-semibold">Our School</Link>
-            <Link to="/curriculum" className="p-3 font-semibold">Curriculum</Link>
+            <Link to="/vision" className="p-3 font-semibold">Vision</Link><Link to="/curriculum" className="p-3 font-semibold">Curriculum</Link>
             <Link to="/staff" className="p-3 font-semibold">Staff</Link>
             <Link to="/enroll" className="p-3 font-semibold">Admissions</Link>
             <Link to="/community" className="p-3 font-semibold">Community</Link>
             <Link to="/bulletin" className="p-3 font-semibold text-brand-red">Bulletin</Link>
-            <Link to="/contact" className="p-3 font-semibold">Contact</Link>
+            <Link to="/sponsors" className="p-3 font-semibold">Sponsors</Link><Link to="/contact" className="p-3 font-semibold">Contact</Link>
             <Link to="/enroll" className="mt-2 bg-brand-green p-3 text-center font-bold uppercase text-secondary-foreground">Enroll</Link>
             <a href={donateUrl} target="_blank" rel="noreferrer" className="mt-2 bg-brand-red p-3 text-center font-bold uppercase text-primary-foreground">Donate</a>
           </nav>
@@ -81,12 +87,13 @@ const videos = [
 ];
 
 function BulletinPage() {
+  const upcoming = useUpcomingEvents();
   return (
     <main className="bg-paper">
       <SiteHeader />
 
       <section className="relative min-h-[52svh] overflow-hidden bg-ink pt-20 text-paper">
-        <img src={homecomingFlyer} alt="" aria-hidden="true" className="absolute inset-0 size-full object-cover object-center opacity-30 blur-sm" />
+        <img src={saveTheDateFlyer} alt="" aria-hidden="true" className="absolute inset-0 size-full object-cover object-center opacity-30 blur-sm" />
         <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/70 to-ink/50" />
         <div className="relative mx-auto flex min-h-[calc(52svh-5rem)] max-w-[1500px] flex-col justify-end px-5 pb-12 lg:px-10 lg:pb-16">
           <p className="mb-5 flex items-center gap-3 text-sm font-bold uppercase text-brand-gold"><span className="h-px w-10 bg-brand-gold" />Bulletin board</p>
@@ -97,21 +104,21 @@ function BulletinPage() {
 
       <section className="bg-brand-gold px-5 py-16 text-ink lg:px-10 lg:py-20">
         <div className="mx-auto max-w-[1400px]">
-          <p className="text-sm font-bold uppercase">Upcoming event</p>
-          <div className="mt-6 grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
-            <a href={homecomingUrl} target="_blank" rel="noreferrer" className="block overflow-hidden border border-ink/10">
-              <img src={homecomingFlyer} alt="Celebrating 21 Years — 2nd Annual Kilombo Homecoming flyer" className="w-full object-cover" />
-            </a>
-            <div>
-              <h2 className="font-display text-4xl uppercase leading-tight sm:text-5xl">Celebrating 21 years! 2nd Annual Kilombo Homecoming</h2>
-              <ul className="mt-6 space-y-2 text-lg leading-relaxed">
-                <li><strong>When:</strong> Saturday, October 3, 2026</li>
-                <li><strong>Where:</strong> 2575 Snapfinger Rd, Decatur, GA 30034</li>
-                <li><strong>Cost:</strong> Free — general admission, family-friendly</li>
-              </ul>
-              <p className="mt-5 max-w-xl leading-relaxed text-ink/80">Join us as we honor 21 years of Afrikan-centered excellence at Kilombo.</p>
-              <div className="mt-8"><ActionLink href={homecomingUrl} tone="green">RSVP / get tickets</ActionLink></div>
-            </div>
+          <p className="text-sm font-bold uppercase">Upcoming events</p>
+          {upcoming.length === 0 && <p className="mt-6 max-w-2xl text-lg leading-relaxed">No upcoming events right now. Check back soon, or follow us on Instagram for the latest.</p>}
+          <div className="mt-6 grid items-start gap-6 lg:grid-cols-2">
+            {upcoming.map((e) => (
+              <article key={e.id} className="flex flex-col border border-ink/15 bg-paper p-8">
+                {e.flyer && <img src={e.flyer} alt={e.flyerAlt ?? e.title} className="mb-6 w-full border border-ink/10" />}
+                <p className="text-xs font-bold uppercase tracking-wide text-brand-red">{e.tag}</p>
+                <h2 className="font-display mt-3 text-3xl uppercase leading-tight sm:text-4xl">{e.title}</h2>
+                <ul className="mt-6 space-y-2 text-lg leading-relaxed">
+                  <li><strong>When:</strong> {e.when}</li>
+                  <li><strong>Where:</strong> {e.where}</li>
+                </ul>
+                {e.url && <div className="mt-6"><ActionLink href={e.url} tone="green">{e.urlLabel ?? "Learn more"}</ActionLink></div>}
+              </article>
+            ))}
           </div>
         </div>
       </section>
@@ -143,11 +150,31 @@ function BulletinPage() {
         <div className="mx-auto max-w-[1400px]">
           <p className="text-sm font-bold uppercase text-brand-gold">Flyers & announcements</p>
           <h2 className="font-display mt-5 max-w-3xl text-4xl uppercase leading-tight sm:text-6xl">Print it, share it, post it.</h2>
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            <a href={homecomingUrl} target="_blank" rel="noreferrer" className="group block overflow-hidden border border-paper/15">
-              <img src={homecomingFlyer} alt="Kilombo Homecoming flyer" className="w-full object-cover transition-transform group-hover:scale-105" />
-              <p className="p-4 text-sm font-semibold uppercase">Homecoming — Oct 3, 2026</p>
-            </a>
+          <div className="mt-12 grid items-start gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="border border-paper/15">
+              <a href={screeningUrl} target="_blank" rel="noreferrer" className="group block overflow-hidden">
+                <img src={saveTheDateFlyer} alt="Educate to Liberate: Passing the Torch save-the-date flyer" className="w-full object-cover transition-transform group-hover:scale-105" loading="lazy" />
+              </a>
+              <div className="flex flex-col gap-3 p-4">
+                <p className="text-sm font-semibold uppercase">Past event — Educate to Liberate, Nov 18</p>
+              </div>
+            </div>
+            <div className="border border-paper/15">
+              <a href={screeningUrl} target="_blank" rel="noreferrer" className="group block overflow-hidden">
+                <img src={screeningPoster} alt="Educate to Liberate: Passing the Torch screening poster, a film by Artemus Jenkins, November 18 at Movie Tavern Tucker" className="w-full object-cover transition-transform group-hover:scale-105" loading="lazy" />
+              </a>
+              <div className="flex flex-col gap-3 p-4">
+                <p className="text-sm font-semibold uppercase">Screening poster</p>
+              </div>
+            </div>
+            <div className="border border-paper/15">
+              <a href={screeningUrl} target="_blank" rel="noreferrer" className="group block overflow-hidden">
+                <img src={filmCastPoster} alt="Educate to Liberate: Carrying Legacy Into a New Generation, a film by Artemus Jenkins" className="w-full object-cover transition-transform group-hover:scale-105" loading="lazy" />
+              </a>
+              <div className="flex flex-col gap-3 p-4">
+                <p className="text-sm font-semibold uppercase">The film — Carrying legacy into a new generation</p>
+              </div>
+            </div>
             <a href={committed1000Url} target="_blank" rel="noreferrer" className="group block overflow-hidden border border-paper/15">
               <img src={investFlyer} alt="Join the Committed 1000 flyer" className="w-full object-cover transition-transform group-hover:scale-105" />
               <p className="p-4 text-sm font-semibold uppercase">Join the Committed 1000</p>
@@ -163,7 +190,7 @@ function BulletinPage() {
       </section>
 
       <footer className="bg-ink px-5 py-12 text-paper lg:px-10">
-        <div className="mx-auto grid max-w-[1400px] gap-10 border-b border-paper/20 pb-10 md:grid-cols-3 md:items-end"><Link to="/" aria-label="Kilombo School home"><img src={logo} alt="Kilombo Academic and Cultural Institute" className="h-20 w-auto" /></Link><address className="not-italic text-sm leading-7 text-paper/65">6133 Redan Road<br />Lithonia, GA 30058<br /><a href="tel:+14049928021" className="hover:text-brand-gold">404.992.8021</a></address><div className="md:text-right"><a href="mailto:admin@kilomboinstitute.com" className="text-sm font-semibold hover:text-brand-gold">admin@kilomboinstitute.com</a><div className="mt-3 flex gap-5 md:justify-end"><a href="https://www.facebook.com/kilomboinstitute/" target="_blank" rel="noreferrer" className="text-sm hover:text-brand-gold">Facebook</a><a href="https://www.instagram.com/kilomboschool/" target="_blank" rel="noreferrer" className="text-sm hover:text-brand-gold">Instagram</a></div></div></div>
+        <div className="mx-auto grid max-w-[1400px] gap-10 border-b border-paper/20 pb-10 md:grid-cols-3 md:items-end"><Link to="/" aria-label="Kilombo School home"><img src={logo} alt="Kilombo Academic and Cultural Institute" className="h-20 w-auto" /></Link><address className="not-italic text-sm leading-7 text-paper/65"><span className="font-semibold">Physical:</span> 2575 Snapfinger Rd.<br />Decatur, GA 30034<br /><span className="font-semibold">Mailing:</span> 3130 Frost Lane<br />Lithonia, GA 30038<br /><a href="tel:+14049928021" className="hover:text-brand-gold">404.992.8021</a></address><div className="md:text-right"><a href="mailto:admin@kilomboinstitute.com" className="text-sm font-semibold hover:text-brand-gold">admin@kilomboinstitute.com</a><div className="mt-3 flex gap-5 md:justify-end"><a href="https://www.facebook.com/kilomboinstitute/" target="_blank" rel="noreferrer" className="text-sm hover:text-brand-gold">Facebook</a><a href="https://www.instagram.com/kilomboschool/" target="_blank" rel="noreferrer" className="text-sm hover:text-brand-gold">Instagram</a></div></div></div>
         <div className="mx-auto mt-6 flex max-w-[1400px] flex-wrap justify-between gap-3 text-xs text-paper/45"><p>© {new Date().getFullYear()} Kilombo Academic & Cultural Institute</p><p>Educate to liberate.</p></div>
       </footer>
     </main>

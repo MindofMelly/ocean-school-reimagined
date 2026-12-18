@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, createFileRoute } from "@tanstack/react-router";
+import { useUpcomingEvents } from "@/lib/events";
 import { ArrowDown, ArrowRight, Heart, Menu, X } from "lucide-react";
 import logo from "@/assets/kilombo-logo.png";
 import students from "@/assets/kilombo-students.jpg";
@@ -10,14 +11,12 @@ import firstDayVideo from "@/assets/kilombo-first-day.mp4";
 
 const enrollUrl = "https://app.tuiopay.com/registration/c82f988";
 const donateUrl = "https://www.zeffy.com/en-US/fundraising/406b65c3-fdc9-4287-aaf3-a430bcd9ed28";
-const homecomingUrl = "https://www.zeffy.com/en-US/ticketing/celebrating-21-years-2nd-annual-kilombo-homecoming";
-const homecomingFlyer = "https://res.cloudinary.com/hxn9dbuhd/image/upload/f_auto,c_limit,w_1200,q_auto/v1788888868/organizations/9/3/e/f/93efb418-a839-4108-bfee-794c4299193c/22f2149c-577f-48c3-b95c-20663cb054e4.png";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Kilombo School | Educate to Liberate" },
-      { name: "description", content: "Kilombo offers academically excellent, African-centered education in Lithonia, Georgia. Enroll a student or support our work." },
+      { name: "description", content: "Kilombo offers academically excellent, African-centered education in Decatur, Georgia. Enroll a student or support our work." },
       { property: "og:title", content: "Kilombo School | Educate to Liberate" },
       { property: "og:description", content: "Putting the child first through academically excellent, culturally relevant education." },
       { property: "og:type", content: "website" },
@@ -39,21 +38,27 @@ const ActionLink = ({ href, children, tone = "red" }: { href: string; children: 
   return <a href={href} target="_blank" rel="noreferrer" className={className}>{children}<ArrowRight aria-hidden="true" className="size-4" /></a>;
 };
 
-function HomecomingPopup() {
-  const [open, setOpen] = useState(true);
-  if (!open) return null;
+function EventPopup() {
+  const next = useUpcomingEvents().find((e) => e.flyer);
+  const [open, setOpen] = useState(false);
+  // Opens only in the browser, once per visit, and never after the event has ended.
+  useEffect(() => {
+    if (next && sessionStorage.getItem(`popup-closed-${next.id}`) !== "1") setOpen(true);
+  }, [next?.id]);
+  if (!open || !next) return null;
+  const close = () => { sessionStorage.setItem(`popup-closed-${next.id}`, "1"); setOpen(false); };
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-ink/80 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Kilombo Homecoming announcement">
-      <div className="relative w-full max-w-md bg-paper text-ink shadow-2xl">
-        <button type="button" onClick={() => setOpen(false)} aria-label="Close" className="absolute right-3 top-3 z-10 flex size-9 items-center justify-center bg-ink text-paper hover:bg-brand-red"><X className="size-4" /></button>
-        <a href={homecomingUrl} target="_blank" rel="noreferrer"><img src={homecomingFlyer} alt="Celebrating 21 Years — 2nd Annual Kilombo Homecoming, October 3, 2026" className="w-full" /></a>
+    <div className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-ink/80 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label={next.title}>
+      <div className="relative my-auto w-full max-w-md bg-paper text-ink shadow-2xl">
+        <button type="button" onClick={close} aria-label="Close" className="absolute right-3 top-3 z-10 flex size-9 items-center justify-center bg-ink text-paper hover:bg-brand-red"><X className="size-4" /></button>
+        <img src={next.flyer} alt={next.flyerAlt ?? next.title} className="w-full" />
         <div className="p-6">
-          <p className="text-xs font-bold uppercase text-brand-red">Save the date</p>
-          <h2 className="font-display mt-2 text-2xl uppercase leading-tight">21st Anniversary Homecoming</h2>
-          <p className="mt-2 text-sm text-muted-foreground">Saturday, October 3, 2026 · 2575 Snapfinger Rd, Decatur, GA · Free & family-friendly</p>
+          <p className="text-xs font-bold uppercase text-brand-red">{next.tag}</p>
+          <h2 className="font-display mt-2 text-2xl uppercase leading-tight">{next.title}</h2>
+          <p className="mt-2 text-sm text-muted-foreground">{next.when} · {next.where}</p>
           <div className="mt-5 flex flex-wrap gap-3">
-            <a href={homecomingUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center justify-center gap-2 bg-brand-green px-5 text-sm font-bold uppercase text-secondary-foreground hover:bg-ink">RSVP now<ArrowRight aria-hidden="true" className="size-4" /></a>
-            <button type="button" onClick={() => setOpen(false)} className="inline-flex min-h-11 items-center justify-center px-5 text-sm font-bold uppercase text-muted-foreground hover:text-ink">Maybe later</button>
+            <Link to="/bulletin" onClick={close} className="inline-flex min-h-11 items-center justify-center gap-2 bg-brand-green px-5 text-sm font-bold uppercase text-secondary-foreground hover:bg-ink">See all events<ArrowRight aria-hidden="true" className="size-4" /></Link>
+            <button type="button" onClick={close} className="inline-flex min-h-11 items-center justify-center px-5 text-sm font-bold uppercase text-muted-foreground hover:text-ink">Close</button>
           </div>
         </div>
       </div>
@@ -61,28 +66,45 @@ function HomecomingPopup() {
   );
 }
 
+function EventBanner() {
+  const next = useUpcomingEvents()[0];
+  return (
+    <div className="flex flex-col items-center justify-between gap-4 bg-ink px-6 py-6 text-paper sm:flex-row sm:px-10">
+      <div className="flex items-center gap-4">
+        <span className="h-2 w-2 shrink-0 animate-pulse bg-brand-red" aria-hidden="true" />
+        {next
+          ? <p className="text-sm font-semibold sm:text-base"><span className="font-bold uppercase text-brand-gold">{next.title} — {next.when}.</span> {next.where}. More events on the Bulletin Board.</p>
+          : <p className="text-sm font-semibold sm:text-base"><span className="font-bold uppercase text-brand-gold">What's happening at Kilombo.</span> Videos, flyers, and upcoming events on the Bulletin Board.</p>}
+      </div>
+      <Link to="/bulletin" className="flex items-center gap-2 text-sm font-bold uppercase text-brand-gold hover:text-paper">Bulletin Board<ArrowRight aria-hidden="true" className="size-4" /></Link>
+    </div>
+  );
+}
+
 function Index() {
   return (
     <main>
-      <HomecomingPopup />
+      <EventPopup />
       <header className="fixed inset-x-0 top-0 z-50 border-b border-paper/20 bg-ink/90 text-paper backdrop-blur-md">
         <div className="mx-auto flex h-20 max-w-[1500px] items-center justify-between px-5 lg:px-10">
           <a href="#top" aria-label="Kilombo School home" className="bg-paper px-3 py-2"><img src={logo} alt="Kilombo Academic and Cultural Institute" className="h-10 w-auto" /></a>
-          <nav className="hidden items-center gap-4 lg:flex" aria-label="Main navigation">
+          <nav className="hidden items-center gap-4 xl:flex" aria-label="Main navigation">
             <Link to="/about" className="text-sm font-semibold hover:text-brand-gold">Our School</Link>
-            <Link to="/curriculum" className="text-sm font-semibold hover:text-brand-gold">Curriculum</Link>
+            <Link to="/vision" className="text-sm font-semibold hover:text-brand-gold">Vision</Link>
+          <Link to="/curriculum" className="text-sm font-semibold hover:text-brand-gold">Curriculum</Link>
             <Link to="/staff" className="text-sm font-semibold hover:text-brand-gold">Staff</Link>
             <Link to="/enroll" className="text-sm font-semibold hover:text-brand-gold">Admissions</Link>
             <Link to="/community" className="text-sm font-semibold hover:text-brand-gold">Community</Link>
             <Link to="/bulletin" className="text-sm font-semibold hover:text-brand-gold">Bulletin</Link>
-            <Link to="/contact" className="text-sm font-semibold hover:text-brand-gold">Contact</Link>
+            <Link to="/sponsors" className="text-sm font-semibold hover:text-brand-gold">Sponsors</Link>
+          <Link to="/contact" className="text-sm font-semibold hover:text-brand-gold">Contact</Link>
             <Link to="/enroll" className="bg-brand-green px-5 py-3 text-sm font-bold uppercase text-secondary-foreground hover:bg-paper hover:text-ink">Enroll</Link>
             <a href={donateUrl} target="_blank" rel="noreferrer" className="bg-brand-red px-5 py-3 text-sm font-bold uppercase text-primary-foreground hover:bg-paper hover:text-ink">Donate</a>
           </nav>
-          <details className="group relative lg:hidden">
+          <details className="group relative xl:hidden">
             <summary className="flex size-11 cursor-pointer list-none items-center justify-center border border-paper/30" aria-label="Open navigation"><Menu className="size-5 group-open:hidden" /><X className="hidden size-5 group-open:block" /></summary>
             <nav className="absolute right-0 top-14 flex w-64 flex-col border border-border bg-paper p-3 text-ink shadow-xl" aria-label="Mobile navigation">
-              <Link to="/about" className="p-3 font-semibold">Our School</Link><Link to="/curriculum" className="p-3 font-semibold">Curriculum</Link><Link to="/staff" className="p-3 font-semibold">Staff</Link><Link to="/enroll" className="p-3 font-semibold">Admissions</Link><Link to="/community" className="p-3 font-semibold">Community</Link><Link to="/bulletin" className="p-3 font-semibold">Bulletin</Link><Link to="/contact" className="p-3 font-semibold">Contact</Link>
+              <Link to="/about" className="p-3 font-semibold">Our School</Link><Link to="/vision" className="p-3 font-semibold">Vision</Link><Link to="/curriculum" className="p-3 font-semibold">Curriculum</Link><Link to="/staff" className="p-3 font-semibold">Staff</Link><Link to="/enroll" className="p-3 font-semibold">Admissions</Link><Link to="/community" className="p-3 font-semibold">Community</Link><Link to="/bulletin" className="p-3 font-semibold">Bulletin</Link><Link to="/sponsors" className="p-3 font-semibold">Sponsors</Link><Link to="/contact" className="p-3 font-semibold">Contact</Link>
               <Link to="/enroll" className="mt-2 bg-brand-green p-3 text-center font-bold uppercase text-secondary-foreground">Enroll</Link>
               <a href={donateUrl} target="_blank" rel="noreferrer" className="mt-2 bg-brand-red p-3 text-center font-bold uppercase text-primary-foreground">Donate</a>
             </nav>
@@ -106,17 +128,21 @@ function Index() {
 
       <div className="overflow-hidden bg-brand-gold py-4 text-ink" aria-hidden="true"><div className="animate-marquee flex w-max whitespace-nowrap font-display text-xl uppercase"><span>Beautiful · Capable · Divine · Educate to Liberate · Community · Excellence · </span><span>Beautiful · Capable · Divine · Educate to Liberate · Community · Excellence · </span></div></div>
 
-      <Link to="/bulletin" className="group flex flex-col items-center justify-between gap-4 bg-ink px-6 py-6 text-paper sm:flex-row sm:px-10">
-        <div className="flex items-center gap-4">
-          <span className="h-2 w-2 shrink-0 animate-pulse bg-brand-red" aria-hidden="true" />
-          <p className="text-sm font-semibold sm:text-base"><span className="font-bold uppercase text-brand-gold">Homecoming — Oct 3, 2026.</span> See videos, flyers, and what's coming up on the Bulletin Board.</p>
+      <EventBanner />
+
+      <section id="mission" className="bg-brand-red px-5 py-20 text-primary-foreground lg:px-10 lg:py-28">
+        <div className="mx-auto grid max-w-[1400px] gap-10 lg:grid-cols-[0.7fr_1.3fr]">
+          <div><p className="text-sm font-bold uppercase text-brand-gold">Our mission</p><p className="mt-3 text-sm text-primary-foreground/75">Kilombo Academic and Cultural Institute</p></div>
+          <div>
+            <blockquote className="font-display text-3xl leading-tight uppercase sm:text-5xl">Kilombo fosters an academically excellent and culturally relevant education that produces students who are equipped to succeed globally and are committed to <span className="text-brand-gold">social justice.</span></blockquote>
+            <div className="mt-8"><ActionLink href="/vision" tone="light">Read our vision</ActionLink></div>
+          </div>
         </div>
-        <span className="flex items-center gap-2 text-sm font-bold uppercase text-brand-gold group-hover:text-paper">Visit the Bulletin Board<ArrowRight aria-hidden="true" className="size-4" /></span>
-      </Link>
+      </section>
 
       <section id="about" className="bg-paper px-5 py-20 lg:px-10 lg:py-32">
         <div className="mx-auto grid max-w-[1400px] gap-12 lg:grid-cols-[0.7fr_1.3fr]">
-          <div><p className="text-sm font-bold uppercase text-brand-red">Our philosophy</p><p className="mt-3 text-sm text-muted-foreground">Lithonia, Georgia</p></div>
+          <div><p className="text-sm font-bold uppercase text-brand-red">Our philosophy</p><p className="mt-3 text-sm text-muted-foreground">Decatur, Georgia</p></div>
           <div><h2 className="font-display text-4xl leading-tight uppercase sm:text-6xl">Every child is<br /><span className="text-brand-green">beautiful, capable,</span><br />and divine.</h2><p className="mt-8 max-w-3xl text-lg leading-relaxed text-muted-foreground">The children at Kilombo achieve at high levels not because they are special; they achieve because that is the expectation. We create the conditions for every child to know who they are and what they can become.</p></div>
         </div>
       </section>
@@ -135,7 +161,7 @@ function Index() {
 
       <section id="community" className="bg-brand-green px-5 py-20 text-secondary-foreground lg:px-10 lg:py-28">
         <div className="mx-auto grid max-w-[1400px] gap-12 lg:grid-cols-[1fr_0.85fr] lg:items-center">
-          <div><p className="text-sm font-bold uppercase text-brand-gold">The Kilombo community</p><h2 className="font-display mt-5 text-4xl uppercase leading-tight sm:text-6xl">A school where belonging comes first.</h2><p className="mt-6 max-w-2xl text-lg leading-relaxed text-secondary-foreground/80">Kilombo fosters an academically excellent and culturally relevant education that equips students to succeed globally and commit to social justice.</p><div className="mt-8"><ActionLink href="/enroll" tone="light">Begin enrollment</ActionLink></div></div>
+          <div><p className="text-sm font-bold uppercase text-brand-gold">The Kilombo community</p><h2 className="font-display mt-5 text-4xl uppercase leading-tight sm:text-6xl">A school where belonging comes first.</h2><p className="mt-6 max-w-2xl text-lg leading-relaxed text-secondary-foreground/80">Kilombo is guided by Dr. Asa G. Hilliard’s words: “…teach Black children who they are, where they came from, how they got here, and what we must do now.” Every child is loved, seen, and honored here.</p><div className="mt-8"><ActionLink href="/enroll" tone="light">Begin enrollment</ActionLink></div></div>
           <img src={community} alt="Kilombo students and educators spending time together outdoors" className="aspect-[4/3] w-full object-cover" loading="lazy" />
         </div>
       </section>
@@ -145,8 +171,15 @@ function Index() {
         <article className="bg-brand-red px-6 py-20 text-primary-foreground sm:px-12 lg:p-20"><Heart aria-hidden="true" className="size-9" /><p className="mt-6 text-sm font-bold uppercase">For our village</p><h2 className="font-display mt-5 text-4xl uppercase sm:text-5xl">Invest in the future.</h2><p className="mt-5 max-w-xl leading-relaxed text-primary-foreground/80">Your gift sustains culturally rooted learning and helps Kilombo students thrive. Every contribution matters.</p><div className="mt-8"><ActionLink href={donateUrl} tone="light">Donate now</ActionLink></div></article>
       </section>
 
+      <section id="nondiscrimination" className="border-t border-ink/10 bg-paper px-5 py-14 lg:px-10">
+        <div className="mx-auto grid max-w-[1400px] gap-6 lg:grid-cols-[0.7fr_1.3fr]">
+          <p className="text-sm font-bold uppercase text-brand-red">Nondiscrimination statement</p>
+          <p className="max-w-4xl leading-relaxed text-muted-foreground">Kilombo Academic and Cultural Institute does not discriminate on the basis of race, color, religion, sex (including pregnancy, sexual orientation, or gender identity), national origin, age, disability, genetic information, veteran status, or any other characteristic protected by applicable law in its programs, services, activities, or employment.</p>
+        </div>
+      </section>
+
       <footer className="bg-ink px-5 py-12 text-paper lg:px-10">
-        <div className="mx-auto grid max-w-[1400px] gap-10 border-b border-paper/20 pb-10 md:grid-cols-3 md:items-end"><img src={logo} alt="Kilombo Academic and Cultural Institute" className="h-20 w-auto" /><address className="not-italic text-sm leading-7 text-paper/65">6133 Redan Road<br />Lithonia, GA 30058<br /><a href="tel:+14049928021" className="hover:text-brand-gold">404.992.8021</a></address><div className="md:text-right"><a href="mailto:admin@kilomboinstitute.com" className="text-sm font-semibold hover:text-brand-gold">admin@kilomboinstitute.com</a><div className="mt-3 flex gap-5 md:justify-end"><a href="https://www.facebook.com/kilomboinstitute/" target="_blank" rel="noreferrer" className="text-sm hover:text-brand-gold">Facebook</a><a href="https://www.instagram.com/kilomboschool/" target="_blank" rel="noreferrer" className="text-sm hover:text-brand-gold">Instagram</a></div></div></div>
+        <div className="mx-auto grid max-w-[1400px] gap-10 border-b border-paper/20 pb-10 md:grid-cols-3 md:items-end"><img src={logo} alt="Kilombo Academic and Cultural Institute" className="h-20 w-auto" /><address className="not-italic text-sm leading-7 text-paper/65"><span className="font-semibold">Physical:</span> 2575 Snapfinger Rd.<br />Decatur, GA 30034<br /><span className="font-semibold">Mailing:</span> 3130 Frost Lane<br />Lithonia, GA 30038<br /><a href="tel:+14049928021" className="hover:text-brand-gold">404.992.8021</a></address><div className="md:text-right"><a href="mailto:admin@kilomboinstitute.com" className="text-sm font-semibold hover:text-brand-gold">admin@kilomboinstitute.com</a><div className="mt-3 flex gap-5 md:justify-end"><a href="https://www.facebook.com/kilomboinstitute/" target="_blank" rel="noreferrer" className="text-sm hover:text-brand-gold">Facebook</a><a href="https://www.instagram.com/kilomboschool/" target="_blank" rel="noreferrer" className="text-sm hover:text-brand-gold">Instagram</a></div></div></div>
         <div className="mx-auto mt-6 flex max-w-[1400px] flex-wrap justify-between gap-3 text-xs text-paper/45"><p>© {new Date().getFullYear()} Kilombo Academic & Cultural Institute</p><p>Educate to liberate.</p></div>
       </footer>
     </main>
