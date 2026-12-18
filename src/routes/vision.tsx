@@ -156,11 +156,11 @@ function VisionPage() {
             <p className="text-sm font-bold uppercase text-brand-red">The vision</p>
             <h2 className="font-display text-3xl uppercase leading-tight sm:text-5xl">The Afrikan centered educational process is holistic. It permeates every dimension of human existence and is a lifelong process.</h2>
           </div>
-          <div className="mt-14 grid gap-px bg-ink/10 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-14 gap-6 md:columns-2 lg:columns-3">
             {visionDimensions.map((d) => (
-              <article key={d.title} className="bg-paper p-8">
+              <article key={d.title} className="mb-6 break-inside-avoid border-t-4 border-brand-green bg-brand-green/5 p-7">
                 <h3 className="font-display text-2xl uppercase text-brand-green">{d.title}</h3>
-                <p className="mt-4 leading-relaxed text-muted-foreground">{d.text}</p>
+                <p className="mt-3 leading-relaxed text-muted-foreground text-pretty">{d.text}</p>
               </article>
             ))}
           </div>
@@ -199,12 +199,12 @@ function VisionPage() {
           <p className="text-sm font-bold uppercase">How we stand together</p>
           <h2 className="font-display mt-5 text-4xl uppercase leading-tight sm:text-6xl">The Principles of Unity</h2>
           <p className="mt-5 max-w-3xl text-lg leading-relaxed">All parents, staff members and leadership circles adhere to the principles of unity.</p>
-          <ol className="mt-12 grid gap-px bg-ink/15 md:grid-cols-2 lg:grid-cols-3">
+          <ol className="mt-12 gap-6 md:columns-2 lg:columns-3">
             {principles.map((p, i) => (
-              <li key={p.title} className="bg-brand-gold p-7">
+              <li key={p.title} className="mb-6 break-inside-avoid border border-ink/15 bg-paper/40 p-7">
                 <p className="font-display text-sm text-brand-red">{String(i + 1).padStart(2, "0")}</p>
                 <h3 className="font-display mt-2 text-xl uppercase">{p.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-ink/80">{p.text}</p>
+                <p className="mt-3 text-sm leading-relaxed text-ink/80 text-pretty">{p.text}</p>
               </li>
             ))}
           </ol>

@@ -9,8 +9,7 @@ const screeningUrl = "https://www.zeffy.com/en-US/ticketing/6e003a65-c5ee-42a9-8
 const saveTheDateFlyer = "/images/etl-save-the-date.jpg";
 const screeningPoster = "/images/etl-screening-poster.jpg";
 const filmCastPoster = "/images/etl-film-cast.jpg";
-const investFlyer = "https://kilomboschool.com/wp-content/uploads/2026/08/kilombo-invest.png";
-const committed1000Url = "https://kilomboschool.com/committed1000/";
+const investFlyer = "/images/committed-1000.jpg";
 
 export const Route = createFileRoute("/bulletin")({
   head: () => ({
@@ -175,10 +174,10 @@ function BulletinPage() {
                 <p className="text-sm font-semibold uppercase">The film — Carrying legacy into a new generation</p>
               </div>
             </div>
-            <a href={committed1000Url} target="_blank" rel="noreferrer" className="group block overflow-hidden border border-paper/15">
-              <img src={investFlyer} alt="Join the Committed 1000 flyer" className="w-full object-cover transition-transform group-hover:scale-105" />
+            <Link to="/donate" hash="committed-1000" className="group block overflow-hidden border border-paper/15">
+              <img src={investFlyer} alt="Honor the legacy, invest in the future: join the Committed 1000. Text 404-992-8021 to join." loading="lazy" className="w-full object-cover transition-transform group-hover:scale-105" />
               <p className="p-4 text-sm font-semibold uppercase">Join the Committed 1000</p>
-            </a>
+            </Link>
           </div>
           <p className="mt-8 text-sm text-paper/60">More flyers and event announcements are posted here as they come in — check back for updates.</p>
         </div>

@@ -1,0 +1,6 @@
+{
+  // Cloudflare Worker that serves kilomboschool.com. The name must stay
+  // "tanstack-start-ts" so deploys update the live Worker instead of making a new one.
+  // The build (nitro) merges this into .output/server/wrangler.json.
+  "name": "tanstack-start-ts"
+}

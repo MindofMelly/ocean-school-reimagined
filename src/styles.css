@@ -157,7 +157,14 @@
     overflow-x: hidden;
   }
 
-  html { scroll-behavior: smooth; }
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, blockquote { text-wrap: balance; }
+  p, li { text-wrap: pretty; }
 
   ::selection { background: var(--brand-gold); color: var(--ink); }
 }

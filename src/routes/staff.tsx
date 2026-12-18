@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, Heart, Menu, X } from "lucide-react";
 import logo from "@/assets/kilombo-logo.png";
@@ -92,6 +93,33 @@ function initials(name: string) {
   return name.replace(/Bro\.\s*/, "").replace(/\s*\(.*\)/, "").split(" ").filter(Boolean).slice(0, 2).map((w) => w[0]).join("");
 }
 
+const leaders = staff.slice(0, 2);
+const team = staff.slice(2);
+
+// Cards flow in masonry columns, so a short bio never leaves a tall empty box.
+// Long bios start trimmed with a "Read full bio" toggle.
+function StaffCard({ person }: { person: (typeof staff)[number] }) {
+  const [open, setOpen] = useState(false);
+  const long = person.bio.length > 320;
+  return (
+    <article className="mb-6 break-inside-avoid border border-ink/10 bg-paper p-6">
+      <div className="flex items-center gap-4">
+        <div className="flex size-12 shrink-0 items-center justify-center bg-brand-gold font-display text-base uppercase text-ink">{initials(person.name)}</div>
+        <div>
+          <h3 className="font-display text-lg uppercase leading-tight text-balance">{person.name}</h3>
+          <p className="mt-1 text-xs font-bold uppercase leading-snug text-brand-red">{person.role}</p>
+        </div>
+      </div>
+      <p className={`mt-4 text-sm leading-relaxed text-muted-foreground text-pretty ${long && !open ? "line-clamp-5" : ""}`}>{person.bio}</p>
+      {long && (
+        <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} className="mt-3 min-h-10 text-xs font-bold uppercase text-brand-red transition-colors hover:text-ink">
+          {open ? "Show less" : "Read full bio"}
+        </button>
+      )}
+    </article>
+  );
+}
+
 function StaffPage() {
   return (
     <main className="bg-paper">
@@ -106,19 +134,32 @@ function StaffPage() {
         </div>
       </section>
 
-      <section className="bg-paper px-5 py-20 lg:px-10 lg:py-32">
+      <section className="bg-paper px-5 pt-20 lg:px-10 lg:pt-28">
         <div className="mx-auto max-w-[1400px]">
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {staff.map((person) => (
-              <article key={person.name} className="border border-ink/10 p-7">
-                <div className="flex size-16 items-center justify-center bg-brand-gold font-display text-xl uppercase text-ink">{initials(person.name)}</div>
-                <h3 className="font-display mt-5 text-xl uppercase leading-tight">{person.name}</h3>
-                <p className="mt-1 text-xs font-bold uppercase text-brand-red">{person.role}</p>
-                <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{person.bio}</p>
+          <p className="text-sm font-bold uppercase text-brand-red">Leadership</p>
+          <div className="mt-8 divide-y divide-ink/10 border-y border-ink/10">
+            {leaders.map((person) => (
+              <article key={person.name} className="grid gap-6 py-12 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16">
+                <div className="flex items-start gap-5">
+                  <div className="flex size-20 shrink-0 items-center justify-center bg-brand-gold font-display text-2xl uppercase text-ink">{initials(person.name)}</div>
+                  <div>
+                    <h2 className="font-display text-3xl uppercase leading-tight text-balance">{person.name}</h2>
+                    <p className="mt-2 text-sm font-bold uppercase text-brand-red">{person.role}</p>
+                  </div>
+                </div>
+                <p className="max-w-3xl text-lg leading-relaxed text-muted-foreground text-pretty">{person.bio}</p>
               </article>
             ))}
           </div>
-          <p className="mt-8 text-sm text-muted-foreground/80">Staff photos to come — replace the initials above with headshots when available.</p>
+        </div>
+      </section>
+
+      <section className="bg-paper px-5 py-20 lg:px-10 lg:py-28">
+        <div className="mx-auto max-w-[1400px]">
+          <p className="text-sm font-bold uppercase text-brand-red">Teachers & staff</p>
+          <div className="mt-8 gap-6 sm:columns-2 lg:columns-3">
+            {team.map((person) => <StaffCard key={person.name} person={person} />)}
+          </div>
         </div>
       </section>
 

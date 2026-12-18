@@ -133,7 +133,7 @@ function DonatePage() {
         </div>
       </section>
 
-      <section className="bg-brand-red px-5 py-20 text-primary-foreground lg:px-10 lg:py-28">
+      <section id="committed-1000" className="scroll-mt-20 bg-brand-red px-5 py-20 text-primary-foreground lg:px-10 lg:py-28">
         <div className="mx-auto grid max-w-[1400px] gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
           <div>
             <p className="text-sm font-bold uppercase text-brand-gold">The Committed 1000</p>

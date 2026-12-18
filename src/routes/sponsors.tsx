@@ -168,11 +168,12 @@ function SponsorsPage() {
           <p className="text-sm font-bold uppercase text-brand-green">Green level sponsors</p>
           <div className="mt-8 grid gap-6 md:grid-cols-2">
             {greenSponsors.map((s) => (
-              <article key={s.name} className="flex flex-col border-t-8 border-brand-green bg-brand-green/5 p-8">
-                <img src={s.image} alt={s.name} className="mx-auto w-full max-w-md border border-ink/10" loading="lazy" />
-                <h3 className="font-display mt-6 text-2xl uppercase leading-tight sm:text-3xl">{s.name}</h3>
-                <p className="mt-3 italic leading-relaxed text-muted-foreground">{s.message}</p>
-                <SponsorLink s={s} />
+              <article key={s.name} className="grid items-center gap-6 border-t-8 border-brand-green bg-brand-green/5 p-6 sm:grid-cols-[0.8fr_1fr]">
+                <img src={s.image} alt={`${s.name}: ${s.message}`} className="w-full border border-ink/10" loading="lazy" />
+                <div>
+                  <h3 className="font-display text-2xl uppercase leading-tight text-balance">{s.name}</h3>
+                  <SponsorLink s={s} />
+                </div>
               </article>
             ))}
           </div>
@@ -182,10 +183,10 @@ function SponsorsPage() {
       <section id="red" className="scroll-mt-20 bg-brand-red/5 px-5 py-20 lg:px-10 lg:py-28">
         <div className="mx-auto max-w-[1400px]">
           <p className="text-sm font-bold uppercase text-brand-red">Red level sponsors</p>
-          <div className="mt-8 grid gap-6 md:grid-cols-2">
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {redSponsors.map((s) => (
-              <article key={s.name} className="flex min-h-40 flex-col justify-between border-l-8 border-brand-red bg-paper p-8">
-                <h3 className="font-display text-2xl uppercase leading-tight">{s.name}</h3>
+              <article key={s.name} className="flex flex-col justify-center border-l-8 border-brand-red bg-paper px-6 py-5">
+                <h3 className="font-display text-xl uppercase leading-tight text-balance">{s.name}</h3>
                 <SponsorLink s={s} />
               </article>
             ))}
